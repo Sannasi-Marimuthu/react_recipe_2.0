@@ -1,25 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const App = () => {
+
+
+  // https://api-recipe.vercel.app/recipes
+  // https://api-recipe.vercel.app/recipes/1
+
+
+  const getAllRecipes = "https://api-recipe.vercel.app/recipes"
+  const getRecipeById = "https://api-recipe.vercel.app/recipes/5"
+
+//   fetch(getAllRecipes).then(
+//     res => res.json()
+//   ).then(res => (console.log("All Recipes:", res))
+//   .catch(err => console.log(err))
+// )
+
+
+
+ async function fetchRecipes(url) {
+  try{
+    const response = await fetch(url)
+    console.log("All Recipes:", response)
+  }catch(err){
+    console.log(err)
+  }
 }
 
-export default App;
+fetchRecipes(getAllRecipes)
+fetchRecipes(getRecipeById)
+
+
+// async , await, try , catch
+
+
+
+
+
+
+
+
+
+
+
+  return (
+    <div>App </div>
+  )
+}
+
+export default App
