@@ -1,0 +1,29 @@
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    background-color: rgb(238, 165, 165);
+
+
+    .title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+
+    @media(max-width:760px) {
+       .header {
+        color: white;
+       }
+        .title {
+            margin-bottom: 0;
+            color: red;
+        }
+    }
+ 
+
+
+
+}

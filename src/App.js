@@ -1,12 +1,43 @@
-import React from 'react'
-import {  fetchRecipes, fetchRecipesById } from './utils'
+import React, { useEffect, useState } from "react";
+import { fetchRecipes } from "./utils";
+import Loader from "./loader/Loader";
+import Header from "./header/Header";
 
 const App = () => {
-fetchRecipes()
-fetchRecipesById()
-  return (
-    <div>App </div>
-  )
-}
+  const [recipes, setRecipes] = useState([]);
+  const [loading, setLoading] = useState(true)
 
-export default App
+  useEffect(() => {
+    const fetchData = async () => {
+      try{
+        const data = await fetchRecipes();
+      console.log("FINAL DATA:", data);
+      setRecipes(data); // data is array
+      setLoading(false);
+      }
+      catch(err){
+        console.error("Error fetching data:", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  return (
+    <div>
+      <Header />
+
+{loading ? <Loader /> :   recipes.map((item) => (
+        <div key={item.id}>
+          <p>{item.title}</p>
+        </div>
+      ))}
+  
+
+{/* condi ? true : false  */}
+
+    
+    </div>
+  );
+};
+
+export default App;

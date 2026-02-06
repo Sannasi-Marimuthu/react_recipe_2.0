@@ -1,33 +1,34 @@
+// const getAllRecipeURL = "https://api-recipe.vercel.app/recipes";
+// const getRecipeByIdURL = "https://api-recipe.vercel.app/recipes/1";
+
 const BASE_URL = "https://api-recipe.vercel.app/";
 
 const END_POINTS = {
   recipes: "recipes",
-  recipeId: "recipes/17",
+  recipesId: "recipes/17",
 };
 
-// All Recipes
-export async function fetchRecipes() {
+export const fetchRecipes = async () => {
   const url = `${BASE_URL}${END_POINTS.recipes}`;
   const response = await fetch(url);
-  if (!response.ok) {
-    console.log("Response Failed");
+  console.log(response)
+
+  if(!response.ok){
+    console.log('Response Failed')
   }
-  console.log("All Recipes:", response);
-  console.log(await response.json());
-}
+
+  const data = await response.json()
+  
+  return data;
+};
 
 
-// Recipe By ID
-export async function fetchRecipesById() {
-  const url = `${BASE_URL}${END_POINTS.recipeId}`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    console.log("Response Failed");
-    return;
+ export const fetchRecipesById  = async () => {
+   const url = `${BASE_URL}${END_POINTS.recipesByID}`;
+    const response = await fetch(url)
+    if(!response.ok){
+      console.log("Error fetching recipes")
+    }
+    const data = await response.json();
+    console.log(data)
   }
-  const data = await response.json();
-  console.log("Recipe By ID:", data);
-}
-
-// fetchRecipes(getAllRecipes);
-// fetchRecipes(getRecipeById);
