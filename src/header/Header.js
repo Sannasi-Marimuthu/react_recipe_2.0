@@ -1,5 +1,6 @@
 import React from 'react'
 import './header.scss'
+import Search from '../search/Search'
 const Header = () => {
   return (
     <div  className='header' >
@@ -8,7 +9,7 @@ const Header = () => {
         </div>
 
         {/* Search Bar */}
-        <h1>Search bar</h1>
+        <Search />
 
     </div>
   )

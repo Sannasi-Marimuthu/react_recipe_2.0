@@ -2,20 +2,20 @@ import React, { useEffect, useState } from "react";
 import { fetchRecipes } from "./utils";
 import Loader from "./loader/Loader";
 import Header from "./header/Header";
+import RecipeList from "./recipeList/RecipeList";
 
 const App = () => {
   const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
-      try{
+      try {
         const data = await fetchRecipes();
-      console.log("FINAL DATA:", data);
-      setRecipes(data); // data is array
-      setLoading(false);
-      }
-      catch(err){
+        console.log("FINAL DATA:", data);
+        setRecipes(data); // data is array
+        setLoading(false);
+      } catch (err) {
         console.error("Error fetching data:", err);
       }
     };
@@ -26,16 +26,7 @@ const App = () => {
     <div>
       <Header />
 
-{loading ? <Loader /> :   recipes.map((item) => (
-        <div key={item.id}>
-          <p>{item.title}</p>
-        </div>
-      ))}
-  
-
-{/* condi ? true : false  */}
-
-    
+      {loading ? <Loader /> : <RecipeList recipes={recipes} />}
     </div>
   );
 };
